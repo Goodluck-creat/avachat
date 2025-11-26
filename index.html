@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Avera — Crypto Payments</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #d83434;
+      --red-dark: #c22b2b;
+      --green: #37c36a;
+      --muted: #9aa3ad;
+      --bg: #f6f7f8;
+      --card: #ffffff;
+      --max-width: 1100px;
+      --radius: 12px;
+      --glass: rgba(255,255,255,0.7);
+      --shadow: 0 8px 24px rgba(20,30,40,0.08);
+      --accent: #f7f7f8;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #111827;
+      background: linear-gradient(180deg, var(--bg), #ffffff 60%);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 28px 20px; }
+
+    /* NAVIGATION */
+    header.nav {
+      background: transparent;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(6px);
+      padding: 10px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--red);
+    }
+    .brand .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-family: monospace;
+      box-shadow: var(--shadow);
+    }
+    .sub { font-size: 13px; color: var(--muted); }
+
+    nav.links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-weight: 600;
+    }
+    nav.links a {
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: all .18s ease;
+    }
+    nav.links a:hover { background: rgba(0,0,0,0.04); transform: translateY(-2px); }
+
+    .cta { 
+      background: var(--green);
+      color: white;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(53,163,99,0.14);
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    .cta:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(53,163,99,0.18); }
+
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding: 36px 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 36px;
+      align-items: start;
+    }
+    .hero .eyebrow { color: var(--red); font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+    .hero h1 {
+      font-size: 38px;
+      line-height: 1.04;
+      margin: 6px 0 10px;
+      font-weight: 800;
+    }
+    .hero h1 .green { color: var(--green); }
+    .hero p.lead { color: #515b61; margin-bottom: 18px; font-size: 16px; }
+
+    .hero .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      border: 1px solid rgba(0,0,0,0.06);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      background: white;
+      transition: all .18s ease;
+    }
+    .btn-outline:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .green-btn {
+      background: var(--green);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(55,195,106,0.12);
+    }
+
+    .phones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .phone {
+      width: clamp(140px, 22vw, 200px);
+      height: clamp(280px, 44vw, 400px);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f1720;
+      box-shadow: 0 18px 50px rgba(12,15,20,0.18);
+      border: 6px solid #0b0f13;
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease;
+      flex-shrink: 0;
+    }
+    .phone:hover { transform: translateY(-6px) rotate(-1deg); }
+    .phone.fake img { width: 100%; height: 100%; object-fit: cover; }
+
+    .formula {
+      background: linear-gradient(180deg, #fff, #fbfbfb);
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .chip { display: flex; gap: 10px; align-items: center; padding: 10px 12px; background: var(--card); border-radius: 12px; box-shadow: 0 6px 16px rgba(12,15,20,0.04); }
+    .chip .title { font-weight: 700; font-size: 13px; }
+    .chip .sub { font-size: 12px; color: var(--muted); }
+    .plus { font-weight: 800; color: var(--muted); font-size: 20px; }
+
+    /* KEY FEATURES */
+    .section { padding: 48px 0; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .feature {
+      background: var(--red);
+      color: white;
+      padding: 18px;
+      border-radius: 12px;
+      min-height: 110px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 10px 26px rgba(216,52,52,0.08);
+    }
+    .feature:hover { transform: translateY(-6px); box-shadow: 0 18px 46px rgba(216,52,52,0.12); }
+    .feature .icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
+    .feature h4 { margin: 0 0 6px; font-size: 15px; }
+    .feature p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.92); }
+
+    /* HOW IT WORKS */
+    .how { background: linear-gradient(180deg,#fff,#f7f8f9); padding: 36px; border-radius: 12px; box-shadow: var(--shadow); }
+    .steps { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+    .step { background: white; padding: 18px; border-radius: 12px; flex: 1 1 220px; min-width: 200px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 8px 24px rgba(12,15,20,0.04); transition: transform .18s ease; }
+    .step:hover { transform: translateY(-6px); }
+    .step .num { width: 44px; height: 44px; border-radius: 12px; background: var(--red); color: white; font-weight: 800; display: grid; place-items: center; font-size: 18px; }
+    .step h5 { margin: 0; font-size: 15px; }
+    .step p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+    /* RED BAND */
+    .red-band { background: var(--red); color: white; padding: 28px; margin-top: 24px; border-radius: 12px; }
+    .red-band .mini { display: flex; gap: 12px; flex-wrap: wrap; }
+    .mini .pill { background: rgba(255,255,255,0.08); padding: 10px 14px; border-radius: 10px; font-weight: 700; min-width: 140px; text-align: center; }
+
+    /* FAQ */
+    .faq { margin-top: 28px; }
+    .accordion { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(12,15,20,0.04); }
+    .qa { border-bottom: 1px solid #f1f1f2; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 12px; }
+    .qa h6 { margin: 0; font-size: 15px; }
+    .qa .answer { display: none; padding: 0 18px 14px 18px; font-size: 14px; color: var(--muted); }
+    .qa.open .answer { display: block; }
+
+    /* CTA BAND */
+    .cta-band { background: #fff; padding: 28px; margin-top: 26px; border-radius: 12px; text-align: center; box-shadow: var(--shadow); }
+    .cta-band h3 { margin: 0 0 8px; }
+    .cta-band p { color: var(--muted); margin: 0 0 14px; }
+
+    /* FOOTER */
+    footer { background: #0f1113; color: #cbd5db; margin-top: 36px; padding: 28px 20px; }
+    footer .foot-inner { max-width: var(--max-width); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    footer .links { display: flex; gap: 12px; align-items: center; }
+    footer a { color: #cbd5db; opacity: 0.9; }
+    footer small { display: block; color: #94a3b8; }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 980px){
+      .hero { grid-template-columns: 1fr; padding-bottom: 0; }
+      .phones { justify-content: center; }
+      .phone { width: 190px; height: 360px; }
+    }
+
+    @media (max-width: 600px){
+      .phones { gap: 12px; }
+      .phone { width: 150px; height: 300px; }
+    }
+
+    @media (max-width: 520px){
+      .sub { display: none; }
+      nav.links { display: none; flex-direction: column; width: 100%; gap: 12px; margin-top: 12px; }
+      nav.links.open { display: flex; }
+      .menu-toggle { display: inline-flex; }
+      .nav-inner { flex-wrap: nowrap; justify-content: space-between; width: 100%; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+
+      <!-- Brand -->
+      <div class="brand-wrapper">
+        <div class="brand">
+          <span class="logo">A</span> Avera
+        </div>
+        <div class="sub">Crypto payments on WhatsApp</div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn-outline" href="#contact" style="font-weight:700">Open WhatsApp Agent</a>
+        <a class="cta" href="#start">Open WhatsApp Agent</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="menu-toggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div>
+        <div class="eyebrow">Payments & Wallets — Instant, Secure</div>
+        <h1 id="hero-heading">Crypto Payments on <span class="green">WhatsApp</span> — Fast, Verified, Powered by <span style="color:var(--red);">AVAX</span></h1>
+        <p class="lead">Send crypto directly from your chat. The Avera WhatsApp agent enables verified, near-instant payments using Avalanche with AI-driven safety checks and low fees.</p>
+
+        <div class="actions">
+          <a class="green-btn" href="#start">Open WhatsApp Agent</a>
+          <a class="btn-outline" href="#features">Learn More</a>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div class="formula" role="group" aria-label="The Avera Formula">
+            <div class="chip">
+              <div style="font-weight:800; color:var(--red); font-size:14px">AVAX</div>
+              <div>
+                <div class="title">Speed & Low Fees</div>
+                <div class="sub">Fast settlement</div>
+              </div>
+            </div>
+
+            <div class="plus">+</div>
+
+            <div class="chip">
+              <div style="font-weight:800; color:#0b3b63; font-size:14px">AI VERIFY</div>
+              <div>
+                <div class="title">Smart Security</div>
+                <div class="sub">AI-driven verification</div>
+              </div>
+            </div>
+
+            <div class="plus">=</div>
+
+            <div class="chip">
+              <div style="font-weight:800; color:var(--green); font-size:14px">Avera</div>
+              <div>
+                <div class="title">Instant Payments</div>
+                <div class="sub">Chat-native experience</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="phones" aria-hidden="false">
+        <!-- phone screenshots -->
+        <div class="phone fake" title="WhatsApp chat preview">
+          <img src="phonew.jpeg" alt="Phone screenshot 1">
+        </div>
+        <div class="phone fake" title="Transaction preview">
+          <img src="phonew2.jpeg" alt="Phone screenshot 2">
+        </div>
+      </aside>
+    </section>
+
+    <!-- KEY FEATURES -->
+    <section id="features" class="section" aria-labelledby="features-heading">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px">
+        <h2 id="features-heading" style="margin:0">Key Features</h2>
+        <p style="margin:0; color:var(--muted)">Everything you need for seamless crypto payments</p>
+      </div>
+
+      <div class="features-grid" role="list">
+        <div class="feature" role="listitem">
+          <div class="icon">⚙️</div>
+          <div>
+            <h4>AI-Driven Verification</h4>
+            <p>Smart checks to reduce fraud and confirm identity inside chat.</p>
+          </div>
+        </div>
+
+        <div class="feature" role="listitem">
+          <div class="icon">⚡</div>
+          <div>
+            <h4>Fast, Reversible Transactions</h4>
+            <p>Near-instant settlement with clear receipts and dispute flow.</p>
+          </div>
+        </div>
+
+        <div class="feature" role="listitem">
+          <div class="icon">💸</div>
+          <div>
+            <h4>Low Gas Fees</h4>
+            <p>Optimized routing on Avalanche to keep costs low.</p>
+          </div>
+        </div>
+
+        <div class="feature" role="listitem">
+          <div class="icon">🧩</div>
+          <div>
+            <h4>Native WhatsApp Experience</h4>
+            <p>Send and receive payments without leaving the chat app.</p>
+          </div>
+        </div>
+
+        <div class="feature" role="listitem">
+          <div class="icon">🔗</div>
+          <div>
+            <h4>Cross-Chain Support</h4>
+            <p>Bridge flows and wrapped assets supported for flexibility.</p>
+          </div>
+        </div>
+
+        <div class="feature" role="listitem">
+          <div class="icon">🧾</div>
+          <div>
+            <h4>Transaction Receipts</h4>
+            <p>Clear, shareable receipts for every transfer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section how" aria-labelledby="how-heading">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h3 id="how-heading" style="margin:0 0 6px">How It Works</h3>
+          <p style="margin:0; color:var(--muted)">Three simple steps to start sending crypto</p>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="steps" role="list">
+        <div class="step" role="listitem">
+          <div class="num">1</div>
+          <div>
+            <h5>Start Chatting</h5>
+            <p>Open the WhatsApp agent and say who you want to pay.</p>
+          </div>
+        </div>
+
+        <div class="step" role="listitem">
+          <div class="num" style="background:#0b3b63">2</div>
+          <div>
+            <h5>Verify & Request</h5>
+            <p>Confirm recipient and amount — Avera verifies with AI.</p>
+          </div>
+        </div>
+
+        <div class="step" role="listitem">
+          <div class="num" style="background:var(--green)">3</div>
+          <div>
+            <h5>Send & Done</h5>
+            <p>Payment settles. Share or save the receipt right in chat.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="red-band" style="margin-top:22px">
+        <h4 style="margin:0 0 10px">Why We Build On Avalanche</h4>
+        <div class="mini">
+          <div class="pill">Sub-Second Finality</div>
+          <div class="pill">Low Cost</div>
+          <div class="pill">Eco-Friendly</div>
+          <div class="pill">Scalable</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq" aria-labelledby="faq-heading">
+      <h3 id="faq-heading">Frequently Asked Questions</h3>
+
+      <div style="margin-top:12px" class="accordion" id="accordion">
+        <div class="qa" data-qa-index="0">
+          <div>
+            <h6>Is this safe?</h6>
+          </div>
+          <div>+</div>
+        </div>
+        <div class="answer" style="display:none; padding:0 18px 18px; color:var(--muted);">
+          Yes. We combine on-chain proofs with AI verification and encrypted receipts to make payments secure.
+        </div>
+
+        <div class="qa" data-qa-index="1">
+          <div>
+            <h6>What wallets are supported?</h6>
+          </div>
+          <div>+</div>
+        </div>
+        <div class="answer" style="display:none; padding:0 18px 18px; color:var(--muted);">
+          We support EVM-compatible wallets and custodial integrations (e.g. MetaMask, WalletConnect flows).
+        </div>
+
+        <div class="qa" data-qa-index="2">
+          <div>
+            <h6>Does Avera store my data?</h6>
+          </div>
+          <div>+</div>
+        </div>
+        <div class="answer" style="display:none; padding:0 18px 18px; color:var(--muted);">
+          No sensitive user secrets are stored. We keep minimal metadata for receipts and dispute resolution only.
+        </div>
+      </div>
+
+      <div class="cta-band" style="margin-top:20px">
+        <h3>Ready to Experience Avera?</h3>
+        <p>Instant crypto payments — no apps required.</p>
+        <a class="green-btn" href="#start">Start Chatting Now</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo" style="width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--red),var(--red-dark));display:grid;place-items:center;color:white;font-weight:700">A</div>
+        <div>
+          <strong style="color:white">Avera</strong>
+          <div style="font-size:13px;color:#98a7b2">Crypto payments made simple through WhatsApp</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap;">
+        <nav class="links-footer" style="display:flex; gap:12px;">
+          <a href="#features">Features</a>
+          <a href="#how">How It Works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <small>© <span id="year"></span> Avera. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Accordion logic
+    (function(){
+      const acc = document.getElementById('accordion');
+      if(!acc) return;
+      const qas = acc.querySelectorAll('.qa');
+      qas.forEach((qa) => {
+        qa.addEventListener('click', () => {
+          const next = qa.nextElementSibling;
+          const open = qa.classList.toggle('open');
+          qas.forEach(other => {
+            if(other !== qa) other.classList.remove('open');
+            if(other !== qa && other.nextElementSibling) other.nextElementSibling.style.display = 'none';
+          });
+          if(next) next.style.display = open ? 'block' : 'none';
+        });
+      });
+    })();
+
+    // Mobile menu toggle
+    const btn = document.querySelector(".menu-toggle");
+    const nav = document.querySelector("nav.links");
+    btn.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+  </script>
+
+</body>
+</html>
